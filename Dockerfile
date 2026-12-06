@@ -2,7 +2,10 @@ FROM node:26-alpine
 
 ARG VERSION=dev
 
-RUN apk add --no-cache su-exec
+# apk upgrade pulls Alpine security fixes published since the base image
+# was built (for example openssl), without waiting for a new node tag.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache su-exec
 
 WORKDIR /app
 

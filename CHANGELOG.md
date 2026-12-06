@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.2
+
+Security update. PurgeBot works the same as before.
+
+### Changed
+
+- **Latest Alpine security fixes:** the image now installs Alpine's newest security updates when it is built, so fixes no longer wait for a new Node.js base image. This release includes the OpenSSL fixes that security scanners flagged in v1.5.1.
+- **Discord connection library updated:** the WebSocket library PurgeBot uses to talk to Discord is updated to a release that fixes a high-severity security issue.
+- **New README:** shorter and in plain language, and it now covers rules, the webhook overview and the permission check. Login and security details moved to `docs/AUTHENTICATION.md`, and the API and build steps to `docs/DEVELOPMENT.md`.
+
 ## v1.5.1
 
 Security maintenance. No behavior changes.
