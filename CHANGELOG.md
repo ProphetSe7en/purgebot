@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.6.0
+
+The libraries behind the web UI, the config file and the schedule are on new major versions. PurgeBot works the same as before, and existing configs need no changes.
+
+### Added
+
+- **Support links:** a Support link in the footer and in the Settings menu, with GitHub Sponsors and Ko-fi.
+
+### Changed
+
+- **New versions of the main libraries:** the web server (Express 5), the config file reader (js-yaml 5) and the scheduler (node-cron 4) are updated, along with discord.js. This clears the last known security finding in PurgeBot's dependencies.
+
+### Fixed
+
+- **Charts on the Statistics tab:** the charts were empty in v1.5.1 and v1.5.2 because the browser blocked the chart library. They show again.
+
 ## v1.5.2
 
 Security update. PurgeBot works the same as before.

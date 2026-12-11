@@ -28,8 +28,8 @@ https://github.com/prophetse7en/purgebot/blob/main/CHANGELOG.md
   </Changes>
   <ExtraParams/>
   <PostArgs/>
-  <DonateText/>
-  <DonateLink/>
+  <DonateText>PurgeBot is free and open source. If you like it, you can support its development on Ko-fi.</DonateText>
+  <DonateLink>https://ko-fi.com/prophetse7en</DonateLink>
   <Requires>A Discord bot token and your server (guild) ID. The README shows how to create the bot.</Requires>
   <Config Name="WebUI" Target="3050" Default="3050" Mode="tcp" Description="Port for the web UI" Type="Port" Display="always" Required="true" Mask="false">3050</Config>
   <Config Name="Config Path" Target="/config" Default="/mnt/user/appdata/purgebot" Mode="rw" Description="Settings, logs, statistics and recovery snapshots" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/purgebot</Config>

@@ -57,6 +57,19 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 .settings-content { flex: 1; padding: 8px 0 0 24px; }
 
+/* Support: quieter than the other settings items, the heart takes colour on hover. */
+.settings-nav-support { margin-top: 12px; border-top: 1px solid var(--color-border); padding-top: 12px; }
+.settings-nav-support svg { color: var(--color-red); opacity: 0.6; }
+.settings-nav-support:hover svg,
+.settings-nav-support.settings-nav-active svg { opacity: 1; color: var(--color-red); }
+.support-btn:hover svg { color: var(--color-red); }
+
+/* Footer: one quiet link next to the version, on every page. */
+.footer-support { display: inline-flex; align-items: center; gap: 4px; color: #6e7681; text-decoration: none; }
+.footer-support svg { color: var(--color-red); opacity: 0.6; }
+.footer-support:hover { color: var(--color-text); }
+.footer-support:hover svg { opacity: 1; }
+
 /* Retention dropdown */
 .ret-wrap { position: relative; }
 .ret-btn {

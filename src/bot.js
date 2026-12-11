@@ -30,7 +30,10 @@ let config = {};
 function loadConfig(exitOnError = true) {
   try {
     const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
-    const parsed = yaml.load(raw) || {};
+    // js-yaml 5 throws on an empty or comment-only document, where v4
+    // returned undefined. Treat such a file as an empty config so the bot
+    // starts with defaults instead of exiting.
+    const parsed = (raw.replace(/^\s*#.*$/gm, '').trim() ? yaml.load(raw) : null) || {};
     parsed.globalDefault = parsed.globalDefault ?? 7;
     // (N3) Validate globalDefault
     if (typeof parsed.globalDefault !== 'number' || !Number.isInteger(parsed.globalDefault) || parsed.globalDefault < -1) {
@@ -1216,7 +1219,7 @@ async function autoDiscoverChannels(guild) {
 
   if (changes > 0 || isFirstDiscovery) {
     config._discoveryComplete = true;
-    const yamlStr = yaml.dump(configForDisk(), { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: false });
+    const yamlStr = yaml.dump(configForDisk(), { lineWidth: -1, noRefs: true, quoteStyle: 'double', forceQuotes: false });
     const tmpPath = CONFIG_PATH + '.tmp';
     fs.writeFileSync(tmpPath, CONFIG_HEADER + yamlStr, 'utf8');
     fs.renameSync(tmpPath, CONFIG_PATH);
@@ -2260,7 +2263,7 @@ async function syncConfig({ exitOnError = true } = {}) {
 
   // (#7) Only write config when there are actual changes
   if (changes > 0) {
-    const yamlStr = yaml.dump(configForDisk(), { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: false });
+    const yamlStr = yaml.dump(configForDisk(), { lineWidth: -1, noRefs: true, quoteStyle: 'double', forceQuotes: false });
     const tmpPath = CONFIG_PATH + '.tmp';
     fs.writeFileSync(tmpPath, CONFIG_HEADER + yamlStr, 'utf8');
     fs.renameSync(tmpPath, CONFIG_PATH);
@@ -2284,7 +2287,9 @@ let lastCronDesc = '';
 function setupCron() {
   const hadCron = !!cronJob;
   const prevDesc = lastCronDesc;
-  if (cronJob) { cronJob.stop(); cronJob = null; lastCronDesc = ''; }
+  // destroy() rather than stop(): node-cron 4 keeps stopped tasks in its
+  // registry, so each reschedule would leave one behind.
+  if (cronJob) { cronJob.destroy(); cronJob = null; lastCronDesc = ''; }
 
   if (!config.scheduleEnabled) {
     if (hadCron) log('INFO', 'Schedule disabled - previous schedule stopped');
@@ -2301,7 +2306,13 @@ function setupCron() {
   cronJob = cron.schedule(schedule, () => {
     log('INFO', 'Cron triggered cleanup');
     runCleanup().catch(err => log('ERROR', `Cleanup failed: ${err.message}`));
-  }, { timezone: config.timezone });
+  }, {
+    timezone: config.timezone,
+    // node-cron 4 skips a run whose timer fires more than 1 s late. A busy
+    // moment at the scheduled minute should delay the nightly cleanup, not
+    // drop it, so allow up to a minute.
+    missedExecutionTolerance: 60 * 1000,
+  });
 
   const newDesc = `"${schedule}" (${config.timezone})`;
   lastCronDesc = newDesc;
@@ -2353,7 +2364,7 @@ let httpServer = null;
 
 function shutdown(signal) {
   log('INFO', `Received ${signal}, shutting down...`);
-  if (cronJob) cronJob.stop();
+  if (cronJob) cronJob.destroy();
   if (httpServer) httpServer.close();
   client.destroy();
   process.exit(0);

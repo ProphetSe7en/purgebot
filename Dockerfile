@@ -29,12 +29,12 @@ RUN mkdir -p src/ui/public/vendor && cd src/ui/public/vendor && \
     wget -q -O alpine-collapse.js "https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.9/dist/cdn.min.js" && \
     wget -q -O alpine.js "https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js" && \
     wget -q -O cronstrue.js "https://cdn.jsdelivr.net/npm/cronstrue@2.50.0/dist/cronstrue.min.js" && \
-    wget -q -O chart.js "https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.js" && \
+    wget -q -O chart.js "https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" && \
     printf '%s\n' \
       "c7661d4e2cf0465e3cd693190debb5f592ac72dcc4cfe650581273767558b27b  alpine-collapse.js" \
       "3ed1eed252488921df65e363d6715deb04d7f92aaedb9e52199fdf73cb1e0ad3  alpine.js" \
       "970ae0daaa81c0e9bfcfb912f5d18b8f38066275c8133f447e0f79ecfb1d3a7e  cronstrue.js" \
-      "e4cf4d144b222634f2e64ff707cd57b953f8de4b65b231cd5ac6bde114648e4d  chart.js" \
+      "c40877e88de4df7201532014e14fb707f0f07a196a4ec63e070544b80184fb00  chart.js" \
     | sha256sum -c -
 
 COPY tailwind.config.js ./

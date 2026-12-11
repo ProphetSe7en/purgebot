@@ -268,7 +268,14 @@ function startServer() {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
   });
 
-  const server = app.listen(UI_PORT, () => {
+  // Express 5 passes listen errors (port in use, no permission) to this
+  // callback instead of throwing. Exit so the failure is visible and
+  // Docker restarts the container, rather than running without a UI.
+  const server = app.listen(UI_PORT, (err) => {
+    if (err) {
+      log('ERROR', `Web UI could not start on port ${UI_PORT}: ${err.message}`);
+      process.exit(1);
+    }
     log('INFO', `Web UI available at http://0.0.0.0:${UI_PORT}`);
   });
 

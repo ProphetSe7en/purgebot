@@ -1,0 +1,4 @@
+# The web UI is one large index.html with inline scripts, which makes GitHub
+# label the repo as HTML. Remove this line once the inline JavaScript is
+# moved into separate .js files.
+*.html linguist-detectable=false

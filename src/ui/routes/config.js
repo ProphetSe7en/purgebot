@@ -59,7 +59,7 @@ router.put('/', (req, res) => {
       newConfig.gotify.token = bot.resolveMaskedCredential(newConfig.gotify.token, bot.config.gotify?.token);
     }
 
-    const yamlStr = yaml.dump(newConfig, { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: false });
+    const yamlStr = yaml.dump(newConfig, { lineWidth: -1, noRefs: true, quoteStyle: 'double', forceQuotes: false });
     const tmpPath = bot.CONFIG_PATH + '.tmp';
     fs.writeFileSync(tmpPath, bot.CONFIG_HEADER + yamlStr, 'utf8');
     fs.renameSync(tmpPath, bot.CONFIG_PATH);
@@ -83,7 +83,7 @@ router.put('/', (req, res) => {
 // PATCH /api/config/global - update global settings
 router.patch('/global', (req, res) => {
   try {
-    const updates = req.body;
+    const updates = req.body || {};
     const cfg = bot.config;
 
     // Apply allowed global fields
@@ -147,7 +147,7 @@ router.patch('/global', (req, res) => {
     }
 
     // Write to disk (strip internal keys)
-    const yamlStr = yaml.dump(bot.configForDisk(), { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: false });
+    const yamlStr = yaml.dump(bot.configForDisk(), { lineWidth: -1, noRefs: true, quoteStyle: 'double', forceQuotes: false });
     const tmpPath = bot.CONFIG_PATH + '.tmp';
     fs.writeFileSync(tmpPath, bot.CONFIG_HEADER + yamlStr, 'utf8');
     fs.renameSync(tmpPath, bot.CONFIG_PATH);
@@ -172,7 +172,7 @@ router.patch('/global', (req, res) => {
 // POST /api/config/test-webhook - send a test message to a webhook URL
 router.post('/test-webhook', async (req, res) => {
   try {
-    const { type, url } = req.body;
+    const { type, url } = req.body || {};
     if (!type || !url) {
       return res.status(400).json({ error: 'Missing type or url' });
     }
@@ -227,7 +227,7 @@ router.post('/test-webhook', async (req, res) => {
 // POST /api/config/test-gotify - send a test message to Gotify
 router.post('/test-gotify', async (req, res) => {
   try {
-    const { url, token } = req.body;
+    const { url, token } = req.body || {};
     if (!url || !token) {
       return res.status(400).json({ error: 'Missing url or token' });
     }
@@ -277,7 +277,7 @@ router.post('/test-gotify', async (req, res) => {
 router.patch('/category/:name', (req, res) => {
   try {
     const catName = req.params.name;
-    const updates = req.body;
+    const updates = req.body || {};
     const cfg = bot.config;
 
     if (!cfg.categories[catName]) {
@@ -309,7 +309,7 @@ router.patch('/category/:name', (req, res) => {
     }
 
     // Write to disk (strip internal keys)
-    const yamlStr = yaml.dump(bot.configForDisk(), { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: false });
+    const yamlStr = yaml.dump(bot.configForDisk(), { lineWidth: -1, noRefs: true, quoteStyle: 'double', forceQuotes: false });
     const tmpPath = bot.CONFIG_PATH + '.tmp';
     fs.writeFileSync(tmpPath, bot.CONFIG_HEADER + yamlStr, 'utf8');
     fs.renameSync(tmpPath, bot.CONFIG_PATH);

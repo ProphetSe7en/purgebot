@@ -173,6 +173,10 @@ Retention values: a number of days, `0` to delete everything, or `-1` to never d
 
 PurgeBot is developed with active AI assistance (Claude, Anthropic) under human direction. Design decisions, code review, testing on a real Discord server, and releases are done by ProphetSe7en. Issues and pull requests are reviewed by a person. See [Development notes](docs/DEVELOPMENT.md) for the API, building from source and the code layout.
 
+## Sponsoring
+
+PurgeBot is free and open source. If you like it and want to support its development, you can sponsor it on [GitHub Sponsors](https://github.com/sponsors/ProphetSe7en) or [Ko-fi](https://ko-fi.com/prophetse7en), once or monthly. Thank you either way.
+
 ## License
 
 [MIT](LICENSE). The software is provided as is, without warranty. You are responsible for the messages it deletes on your server.
