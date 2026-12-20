@@ -65,10 +65,15 @@ input[type="number"] { -moz-appearance: textfield; }
 .support-btn:hover svg { color: var(--color-red); }
 
 /* Footer: one quiet link next to the version, on every page. */
-.footer-support { display: inline-flex; align-items: center; gap: 4px; color: #6e7681; text-decoration: none; }
-.footer-support svg { color: var(--color-red); opacity: 0.6; }
-.footer-support:hover { color: var(--color-text); }
-.footer-support:hover svg { opacity: 1; }
+/* Version, author and Support link under the logo title. Muted on purpose:
+   the Support link leads to Settings > Support, no banners or reminders. */
+.header-sub { font-size: 10px; color: var(--color-dim); margin-top: 3px; white-space: nowrap; line-height: 1.35; }
+.header-sub-link { color: inherit; text-decoration: none; }
+.header-sub-link:hover { color: var(--color-blue); }
+.header-support { display: inline-flex; align-items: center; gap: 3px; color: var(--color-muted); text-decoration: none; }
+.header-support svg { color: var(--color-red); opacity: 0.6; }
+.header-support:hover { color: var(--color-text); }
+.header-support:hover svg { opacity: 1; }
 
 /* Retention dropdown */
 .ret-wrap { position: relative; }

@@ -37,6 +37,34 @@ function startServer() {
   // express's own trust-proxy resolution to avoid double-handling.
   app.set('trust proxy', false);
 
+  app.disable('x-powered-by');
+
+  // Security headers on every response. The CSP only allows scripts that
+  // PurgeBot serves itself, so injected inline or third-party scripts do not
+  // run. 'unsafe-eval' is needed because Alpine evaluates the x-* attributes
+  // with new Function(). Inline styles stay allowed for Alpine's x-show and
+  // x-transition and the few style="" attributes. Webhook avatars come from
+  // Discord's CDN.
+  const CSP = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-eval'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https://cdn.discordapp.com",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+  app.use((req, res, next) => {
+    res.set({
+      'Content-Security-Policy': CSP,
+      'X-Frame-Options': 'DENY',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'same-origin',
+    });
+    next();
+  });
   app.use(cookieParser());
   app.use(auth.sessionMiddleware());
   app.use(express.json({ limit: '50kb' }));
@@ -87,7 +115,7 @@ function startServer() {
   }));
 
   // ---- CSRF verification on state-changing /api/* requests ----
-  app.use('/api', csrf.verifyMiddleware());
+  app.use('/api', csrf.verifyMiddleware({ isValidApiKey: (key) => auth.checkApiKey(key) }));
 
   // ---- Public auth endpoints (handled before requireAuth gate) ----
   app.post('/api/auth/setup', async (req, res) => {
@@ -239,6 +267,11 @@ function startServer() {
   app.get('/auth-assets/auth-shared.css', (req, res) => {
     res.type('text/css').sendFile(path.join(VIEWS_DIR, 'auth-shared.css'));
   });
+  for (const page of ['login', 'setup']) {
+    app.get(`/auth-assets/${page}.js`, (req, res) => {
+      res.type('text/javascript').sendFile(path.join(VIEWS_DIR, `${page}.js`));
+    });
+  }
 
   app.get('/login', (req, res) => {
     if (auth.isFirstRun()) return res.redirect('/setup');
@@ -266,6 +299,29 @@ function startServer() {
 
   app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  });
+
+  // Unknown API paths answer in JSON, like the rest of the API.
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
+  // Errors from body parsing (invalid JSON, body too large) and from route
+  // handlers end up here. The client gets a short message, never a stack
+  // trace; unexpected errors are logged.
+  app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const code = err.status || err.statusCode;
+    const status = Number.isInteger(code) && code >= 400 && code < 600 ? code : 500;
+    let message = 'Internal server error';
+    if (err.type === 'entity.parse.failed') message = 'Invalid JSON in request body';
+    else if (err.type === 'entity.too.large') message = 'Request body too large';
+    else if (status < 500 && err.expose) message = err.message;
+    if (status >= 500) log('ERROR', `${req.method} ${req.path} failed: ${err.message}`);
+    if (req.path.startsWith('/api/') || req.accepts(['html', 'json']) === 'json') {
+      return res.status(status).json({ error: message });
+    }
+    res.status(status).type('text/plain').send(message);
   });
 
   // Express 5 passes listen errors (port in use, no permission) to this

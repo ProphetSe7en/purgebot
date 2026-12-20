@@ -40,7 +40,18 @@ RUN mkdir -p src/ui/public/vendor && cd src/ui/public/vendor && \
 COPY tailwind.config.js ./
 COPY src/ ./src/
 
-# Compile Tailwind: scans index.html + login.html + setup.html for used
+# Every <script integrity="sha384-..."> in index.html must match the vendored
+# file it loads, or browsers refuse to run the script. Fail the build on a
+# mismatch instead of shipping a UI with a missing library.
+RUN node -e 'const fs=require("fs"),c=require("crypto"),d="src/ui/public/"; \
+  const re=/<script[^>]*\ssrc="([^"]+)"[^>]*\sintegrity="sha384-([^"]+)"/g; let n=0,bad=0; \
+  for (const m of fs.readFileSync(d+"index.html","utf8").matchAll(re)) { n++; \
+    const got=c.createHash("sha384").update(fs.readFileSync(d+m[1])).digest("base64"); \
+    if (got!==m[2]) { bad++; console.error("SRI mismatch for "+m[1]+": index.html has sha384-"+m[2]+", file is sha384-"+got); } } \
+  if (!n) { console.error("No integrity attributes found in index.html"); process.exit(1); } \
+  if (bad) process.exit(1); console.log("SRI ok for "+n+" scripts");'
+
+# Compile Tailwind: scans index.html, js/*.js, login.html and setup.html for used
 # classes, emits a minified styles.css next to the rest of the UI assets.
 # components.css is appended afterwards because the standalone CLI doesn't
 # process @import directives that appear after @tailwind.

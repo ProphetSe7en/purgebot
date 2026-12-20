@@ -38,6 +38,7 @@ router.get('/status', (req, res) => {
   res.json({
     connected,
     guildName: guild?.name || null,
+    guildIcon: guild?.iconURL?.({ size: 64, extension: 'png' }) || null,
     cleanupRunning: bot.isCleanupRunning(),
     cleanupCancelling: bot.isCleanupCancelling(),
     cleanupStartTime: bot.getCleanupStartTime(),

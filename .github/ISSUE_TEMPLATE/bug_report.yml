@@ -1,6 +1,6 @@
 name: Bug Report
 description: Report a bug or something that's not working as expected
-labels: ['needs-triage']
+labels: ['bug']
 body:
   - type: checkboxes
     attributes:
@@ -36,11 +36,11 @@ body:
       label: Your setup
       description: |
         Examples:
-          - OS: Unraid 6.12
-          - PurgeBot: 1.4.0
+          - OS: Unraid 7.4
+          - PurgeBot: 1.6.0
           - Running in Docker: Yes
           - Behind a reverse proxy: No
-          - Browser: Firefox 121 (only relevant if it's a UI bug)
+          - Browser and version, for example Firefox or Safari (only relevant if it's a UI bug)
       value: |
         - OS:
         - PurgeBot:

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and help
+    url: https://discord.com/channels/492590071455940612/1486391669384417300
+    about: Ask in #prophetse7en-apps on the TRaSH-Guides Discord, under Community Apps.
   - name: Security report (private)
     url: https://github.com/prophetse7en/purgebot/security/advisories/new
     about: Report a vulnerability privately. See SECURITY.md for the disclosure process.

@@ -23,7 +23,7 @@ A value set as an environment variable is locked in the web UI, so it cannot be 
 
 ## API key
 
-Each install has a random API key, shown under **Settings > Security**. Scripts, Homepage widgets and other tools can send it as an `X-API-Key: <key>` header, or as `?apiKey=<key>` in the URL, instead of logging in. Requests that change something also need a CSRF token, see [Development notes](DEVELOPMENT.md#api). You can rotate the key on the same page. Rotating the key and changing the password both ask for your current password.
+Each install has a random API key, shown under **Settings > Security**. Scripts, Homepage widgets and other tools can send it as an `X-API-Key: <key>` header, or as `?apiKey=<key>` in the URL, instead of logging in. With a valid key, requests that change something work without a CSRF token. You can rotate the key on the same page. Rotating the key and changing the password both ask for your current password.
 
 ## Audit log
 

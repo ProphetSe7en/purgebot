@@ -14,4 +14,4 @@ For security bugs, use [private vulnerability reporting](https://github.com/prop
 
 ## Discord
 
-PurgeBot does not have a dedicated Discord channel yet. If you maintain a relevant community space and want to host one, open an issue and we'll link it here.
+Ask questions in [#prophetse7en-apps](https://discord.com/channels/492590071455940612/1486391669384417300) on the [TRaSH-Guides Discord](https://trash-guides.info/discord), under Community Apps.

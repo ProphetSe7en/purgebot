@@ -2,6 +2,7 @@
 module.exports = {
   content: [
     './src/ui/public/index.html',
+    './src/ui/public/js/*.js',
     './src/ui/views/*.html',
   ],
   theme: {

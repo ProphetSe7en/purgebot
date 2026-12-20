@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.6.1
+
+Security hardening and a clearer header. PurgeBot works the same as before.
+
+### Changed
+
+- **See which Discord server PurgeBot is connected to:** the header shows the server's icon and name with a small green dot, instead of a "Connected" badge. If the connection drops, a red "Disconnected" badge appears.
+- **Version and Support link moved to the header:** the version, author and Support link now sit under the PurgeBot name at the top, instead of in the footer.
+- **Scripts with an API key work without a CSRF token:** requests that send a valid API key (header or `?apiKey=`) no longer need the CSRF token. Requests without the key still need it.
+- **Stricter browser security:** the web UI tells the browser to run only PurgeBot's own scripts and not to show PurgeBot inside other websites.
+- **Short error messages from the API:** invalid or oversized requests get a short JSON error that says what went wrong, and internal details are never included.
+
 ## v1.6.0
 
 The libraries behind the web UI, the config file and the schedule are on new major versions. PurgeBot works the same as before, and existing configs need no changes.

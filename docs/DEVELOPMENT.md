@@ -56,7 +56,9 @@ Design choices:
 
 The web UI talks to a REST API under `/api`. Send the API key as an `X-API-Key` header, or log in first. See [Authentication and security](AUTHENTICATION.md).
 
-Requests that change something (`POST`, `PUT`, `PATCH`) also need a CSRF token. Get one from `GET /api/auth/csrf`, then send it as an `X-CSRF-Token` header together with the `purgebot_csrf` cookie from the same response.
+With the API key, every request works on its own, also those that change something (`POST`, `PUT`, `PATCH`).
+
+Without the API key, for example from a logged-in browser or a trusted network, requests that change something also need a CSRF token. Get one from `GET /api/auth/csrf`, then send it as an `X-CSRF-Token` header together with the `purgebot_csrf` cookie from the same response.
 
 | Method | Path | Description |
 |--------|------|-------------|
